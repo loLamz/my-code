@@ -21,6 +21,7 @@ public final class PlaytestClient implements ClientModInitializer {
     private String order = "", pendingShot;
     private int shotStage;
     private Vector3f[] devices;
+    private net.minecraft.client.gui.screens.Screen lastScreen;
 
     private static boolean isVr() {
         return Minecraft.getInstance().getUser().getName().equals("TesterB");
@@ -62,6 +63,10 @@ public final class PlaytestClient implements ClientModInitializer {
 
     private void tick(Minecraft mc) {
         age++;
+        // Nothing ever focuses a window on the build machine, so the game would sit on the pause menu.
+        mc.options.pauseOnLostFocus = false;
+        if (mc.screen instanceof net.minecraft.client.gui.screens.PauseScreen) mc.setScreen(null);
+        if (mc.screen != lastScreen) System.out.println("CI SCREEN " + (lastScreen = mc.screen));
         if (mc.screen != null) screenAge++; else screenAge = 0;
         if (mc.screen instanceof ColorScreen screen) {
             if (screenAge == 40) save("00_colour_screen");

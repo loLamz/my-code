@@ -21,7 +21,7 @@ run a playtestA; sleep 30; run b playtestB
 for i in $(seq 260); do grep -q 'CI DONE' server.log && break; alive server && alive a && alive b || break; sleep 3; done
 sleep 10
 echo "=== results"; grep -hE "CI (PASS|FAIL|DONE)" server.log
-echo "=== vr trace"; grep -h "CI VR" b.log | tail -60
+echo "=== vr trace"; grep -hE "CI (VR|SCREEN)" a.log b.log | tail -70
 for f in server a b; do echo "=== $f problems"; grep -nE "ERROR|Exception|Caused by|Mixin apply|\bat dev\.misha|FATAL|What went wrong" "$f.log" | grep -v "Failed to retrieve profile\|yggdrasil\|Realms\|authlib" | head -30; echo "=== $f tail"; tail -6 "$f.log"; done
 grep -q "CI DONE failures=0" server.log && R=0 || R=1
 pkill -f KnotClient; pkill -f ServerLauncher; exit $R

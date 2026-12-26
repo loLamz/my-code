@@ -74,7 +74,7 @@ final class Blood {
                 // Each splat sits a hair higher than the last so they never flicker against each other.
                 double lift = 0.004 + nextSplat % 64 * 0.00012;
                 Direction f = hit.getDirection();
-                splat[nextSplat] = new double[] {p.x + f.getStepX() * lift, p.y + f.getStepY() * lift, p.z + f.getStepZ() * lift, d[6] * (2.4 + random.nextDouble() * 2)};
+                splat[nextSplat] = new double[] {p.x + f.getStepX() * lift, p.y + f.getStepY() * lift, p.z + f.getStepZ() * lift, d[6] * (1.5 + random.nextDouble() * 1.6)};
                 face[nextSplat] = f;
                 age[nextSplat] = 0;
                 tile[nextSplat] = random.nextInt(4);

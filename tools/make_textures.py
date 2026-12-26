@@ -29,7 +29,7 @@ for k in range(4):
         a, d, q = rng.uniform(0, 6.28), rng.uniform(9, 14), rng.uniform(.7, 1.9); s |= np.hypot(xx - np.cos(a) * d, yy - np.sin(a) * d) < q
     S[(k // 2) * 32:(k // 2) * 32 + 32, (k % 2) * 32:(k % 2) * 32 + 32] = s
 n = noise(64, (8, 1), (32, .6))
-save(np.dstack([95 + 60 * n, 4 + 8 * n, 6 + 8 * n]), "entity/blood.png", S * 235)
+save(np.dstack([72 + 48 * n, 3 + 6 * n, 5 + 6 * n]), "entity/blood.png", S * 235)
 
 # Backrooms blocks, 16x16
 n = noise(16, (4, 1), (16, .8)); base = np.array([196, 176, 88.])

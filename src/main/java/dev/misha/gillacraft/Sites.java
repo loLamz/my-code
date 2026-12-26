@@ -120,10 +120,11 @@ final class Sites {
         }
         BlockState hedge = Blocks.DARK_OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
         BlockState hedge2 = Blocks.AZALEA_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
-        for (int dx = -1; dx <= SPAN; dx++) for (int dz = -1; dz <= SPAN; dz++) {
+        for (int dx = -3; dx <= SPAN + 2; dx++) for (int dz = -3; dz <= SPAN + 2; dz++) {
             boolean inside = dx >= 0 && dz >= 0 && dx < SPAN && dz < SPAN;
             BlockPos base = new BlockPos(x0 + dx, y - 1, z0 + dz);
-            for (int top = Math.max(height(level, base.getX(), base.getZ()), y + 9); top >= y; top--)
+            level.getChunk(base);
+            for (int top = Math.max(level.getHeight(Heightmap.Types.WORLD_SURFACE, base.getX(), base.getZ()), y + 9); top >= y; top--)
                 level.setBlock(base.atY(top), Blocks.AIR.defaultBlockState(), QUIET);
             for (int down = 1; down < 24 && !level.getBlockState(base.below(down)).isSolidRender(level, base.below(down)); down++)
                 level.setBlock(base.below(down), Blocks.DIRT.defaultBlockState(), QUIET);
@@ -187,7 +188,7 @@ final class Sites {
             else if (coal < 60) { coal++; level.setBlock(p, (deep ? Blocks.DEEPSLATE_COAL_ORE : Blocks.COAL_ORE).defaultBlockState(), Block.UPDATE_CLIENTS); }
             else break;
         }
-        for (int i = 6; i < path.size(); i += 9) hang(level, BlockPos.containing(path.get(i)));
+        for (int i = 6; i < path.size(); i += 6) hang(level, BlockPos.containing(path.get(i)));
         nest(level, BlockPos.containing(rooms.get(rooms.size() - 1)), random);
     }
 
