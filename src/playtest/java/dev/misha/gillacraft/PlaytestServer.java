@@ -171,8 +171,7 @@ public final class PlaytestServer implements DedicatedServerModInitializer {
         step("respawned", 200, () -> {}, () -> flat() != null && flat().isAlive() && flat().getMaxHealth() == 20);
         step("vr player becomes the monster", 60, () -> { Round.start(server, vr()); put(vr(), 0, 1.2, 180); put(flat(), 0, -2, 0); tell("vrstill"); }, () -> age > 50 && ApeState.of(vr()).monster);
         shot("12_vr_monster");
-        step("hearing: a shout reaches the monster", 40, () -> { Round.noise(flat(), 0.9F, true); }, () -> true);
-        shot("13_noise_ring");
+        step("hearing: a shout reaches the monster", 40, () -> tell("shot 13_noise_ring"), () -> { Round.noise(flat(), 0.9F, true); return age > 30; });
         step("maze view", 120, () -> {
             Round.stop(server, null);
             BlockPos m = WorldData.get(server).maze;
