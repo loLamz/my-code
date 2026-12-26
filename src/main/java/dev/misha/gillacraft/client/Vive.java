@@ -16,7 +16,7 @@ final class Vive {
     private static final boolean PRESENT = FabricLoader.getInstance().isModLoaded("vivecraft");
     private static boolean broken;
     private static Object api;
-    private static Method isActive, isSeated, tickPose, renderPose, head, mainHand, offHand, leftHanded, pos, rot, pulse;
+    private static Method isActive, isSeated, tickPose, head, mainHand, offHand, leftHanded, pos, rot, pulse;
     private static Object[] handParts;
 
     private static boolean ready() {
@@ -28,7 +28,6 @@ final class Vive {
             isActive = client.getMethod("isVRActive");
             isSeated = client.getMethod("isSeated");
             tickPose = client.getMethod("getPreTickWorldPose");
-            renderPose = client.getMethod("getWorldRenderPose");
             head = pose.getMethod("getHead");
             mainHand = pose.getMethod("getMainHand");
             offHand = pose.getMethod("getOffHand");
@@ -59,13 +58,12 @@ final class Vive {
         }
     }
 
-    static Pose tickPose() { return read(tickPose); }
-    static Pose renderPose() { return read(renderPose); }
-
-    private static Pose read(Method which) {
+    static Pose tickPose() { return read(); }
+    static 
+    private static Pose read() {
         if (!active()) return null;
         try {
-            Object p = which.invoke(api);
+            Object p = tickPose.invoke(api);
             if (p == null) return null;
             Object h = head.invoke(p), m = mainHand.invoke(p), o = offHand.invoke(p);
             if (h == null || m == null || o == null) return null;
