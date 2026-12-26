@@ -124,8 +124,8 @@ public final class PlaytestClient implements ClientModInitializer {
                 // Touch the wall high up, then pull both hands down and stay there.
                 float t = Math.min(1, (orderAge - 25) / 25F);
                 boolean into = orderAge > 32;
-                right.set(0.2F, 1.9F - Math.max(0, t - 0.3F) * 1.6F, into ? -0.75F : -0.2F);
-                left.set(-0.2F, 1.9F - Math.max(0, t - 0.3F) * 1.6F, into ? -0.75F : -0.2F);
+                right.set(0.2F, 1.9F - Math.max(0, t - 0.3F) * 1.6F, into ? 0.75F : 0.2F);
+                left.set(-0.2F, 1.9F - Math.max(0, t - 0.3F) * 1.6F, into ? 0.75F : 0.2F);
             } else if (order.equals("struggle")) {
                 float w = orderAge % 4 < 2 ? 0.2F : 0.7F;
                 right.x = w;

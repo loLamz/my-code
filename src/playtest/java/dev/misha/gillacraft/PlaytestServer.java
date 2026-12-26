@@ -136,6 +136,7 @@ public final class PlaytestServer implements DedicatedServerModInitializer {
         });
         step("heal", 5, () -> { vr().setHealth(20); ApeState.of(vr()).missing = 0; ApeState.of(vr()).bleed = 0; Net.sync(vr()); }, () -> true);
         step("monster grabs again", 120, () -> { ApeState.of(vr()).grabImmunity = 0; put(vr(), 0, 0.6, 180); put(flat(), 0, -2, 0); }, () -> { if (age == 20) tell("grab"); return ApeState.of(vr()).heldBy >= 0; });
+        wait(20);
         step("head pops off", 80, () -> tell("rip head"), () -> !vr().isAlive() && parts(BodyPart.Kind.HEAD).size() == 1 && parts(BodyPart.Kind.HEADLESS).size() == 1);
         wait(15);
         shot("08_head_off");
@@ -152,6 +153,7 @@ public final class PlaytestServer implements DedicatedServerModInitializer {
         shot("09_killed_mobs");
 
         step("night grab", 160, () -> { world.setDayTime(18000); ApeState.of(vr()).grabImmunity = 0; put(vr(), 0, 0.6, 180); put(flat(), 0, -2, 0); }, () -> { if (age == 40) tell("grab"); return ApeState.of(vr()).heldBy >= 0; });
+        wait(20);
         step("torn in half", 80, () -> tell("rip tear"), () -> !vr().isAlive() && parts(BodyPart.Kind.UPPER).size() == 1 && parts(BodyPart.Kind.LOWER).size() == 1);
         step("daylight for the photo", 40, () -> world.setDayTime(3000), () -> age > 15);
         shot("10_torn");
