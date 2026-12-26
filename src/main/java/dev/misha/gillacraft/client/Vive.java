@@ -58,9 +58,8 @@ final class Vive {
         }
     }
 
-    static Pose tickPose() { return read(); }
-    static 
-    private static Pose read() {
+    /** Head and hands in the world, as of the start of this tick. */
+    static Pose tickPose() {
         if (!active()) return null;
         try {
             Object p = tickPose.invoke(api);
