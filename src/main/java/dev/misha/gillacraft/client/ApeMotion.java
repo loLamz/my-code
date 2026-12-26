@@ -144,7 +144,7 @@ public final class ApeMotion {
 
     /** Moves the hitbox under the headset without moving the room; whatever is blocked pushes the room back instead. */
     private static void followHead(LocalPlayer p, ApeState s, Vive.Pose pose) {
-        float lift = (float) (pose.head.y - p.getY()) - s.bodyLength();
+        float lift = (float) (pose.head().y - p.getY()) - s.bodyLength();
         if (!s.vr) {
             s.vr = true;
             s.lift = lift;
@@ -157,7 +157,7 @@ public final class ApeMotion {
             s.lift = lift;
             p.setPos(p.getX(), p.getY() + got - want, p.getZ());
         }
-        Vec3 want = new Vec3(pose.head.x - p.getX(), 0, pose.head.z - p.getZ());
+        Vec3 want = new Vec3(pose.head().x - p.getX(), 0, pose.head().z - p.getZ());
         if (want.lengthSqr() > 9) return; // room not settled after a teleport
         Vec3 got = collide(p, want), rest = got.subtract(want);
         if (rest.horizontalDistanceSqr() > 1e-8) p.setPos(p.getX() + rest.x, p.getY(), p.getZ() + rest.z);
@@ -192,9 +192,9 @@ public final class ApeMotion {
         double longest = s.monster ? 1.75 : 1.3, reach = reach(s);
         // The room may have been shifted since the pose was taken; the body is always centred under the head.
         Vec3 head = new Vec3(p.getX(), p.getY() + s.lift + s.bodyLength(), p.getZ());
-        Vec3 shift = head.subtract(pose.head);
-        MAIN.raw = clampArm(pose.main.add(shift), head, reach, longest);
-        OFF.raw = clampArm(pose.off.add(shift), head, reach, longest);
+        Vec3 shift = head.subtract(pose.head());
+        MAIN.raw = clampArm(pose.main().add(shift), head, reach, longest);
+        OFF.raw = clampArm(pose.off().add(shift), head, reach, longest);
         if (!running || MAIN.at == null) {
             MAIN.at = MAIN.raw;
             OFF.at = OFF.raw;
@@ -220,7 +220,7 @@ public final class ApeMotion {
                 velocity = velocity.multiply(keep, 1, keep);
             }
         }
-        HumanoidArm mainArm = pose.leftHanded ? HumanoidArm.LEFT : HumanoidArm.RIGHT;
+        HumanoidArm mainArm = pose.leftHanded() ? HumanoidArm.LEFT : HumanoidArm.RIGHT;
         boolean useMain = s.has(mainArm), useOff = s.has(mainArm.getOpposite());
         MAIN.raw = MAIN.raw.add(fell);
         OFF.raw = OFF.raw.add(fell);
@@ -349,13 +349,13 @@ public final class ApeMotion {
     private static void publish(LocalPlayer p, ApeState s, Vive.Pose pose, double reach) {
         Vec3 o = p.position();
         Vec3 head = new Vec3(p.getX(), p.getY() + s.lift + s.bodyLength(), p.getZ());
-        Vec3 main = MAIN.at != null ? MAIN.at : head.add(pose.main.subtract(pose.head).scale(reach));
-        Vec3 off = OFF.at != null && MAIN.at != null ? OFF.at : head.add(pose.off.subtract(pose.head).scale(reach));
+        Vec3 main = MAIN.at != null ? MAIN.at : head.add(pose.main().subtract(pose.head()).scale(reach));
+        Vec3 off = OFF.at != null && MAIN.at != null ? OFF.at : head.add(pose.off().subtract(pose.head()).scale(reach));
         s.head.set(head.subtract(o).toVector3f());
-        (pose.leftHanded ? s.left : s.right).set(main.subtract(o).toVector3f());
-        (pose.leftHanded ? s.right : s.left).set(off.subtract(o).toVector3f());
-        (pose.leftHanded ? s.leftRot : s.rightRot).set(pose.mainRot);
-        (pose.leftHanded ? s.rightRot : s.leftRot).set(pose.offRot);
+        (pose.leftHanded() ? s.left : s.right).set(main.subtract(o).toVector3f());
+        (pose.leftHanded() ? s.right : s.left).set(off.subtract(o).toVector3f());
+        (pose.leftHanded() ? s.leftRot : s.rightRot).set(pose.mainRot());
+        (pose.leftHanded() ? s.rightRot : s.leftRot).set(pose.offRot());
         ClientPlayNetworking.send(new Net.Hands(p.getId(), s.lift, s.head, s.left, s.right, s.leftRot, s.rightRot));
     }
 }

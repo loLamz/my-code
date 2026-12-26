@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "gillacraft_playtest",
+  "version": "1",
+  "environment": "*",
+  "entrypoints": {
+    "server": ["dev.misha.gillacraft.PlaytestServer"],
+    "client": ["dev.misha.gillacraft.PlaytestClient"]
+  }
+}

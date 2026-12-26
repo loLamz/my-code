@@ -11,6 +11,41 @@ repositories {
         url = 'https://maven.maxhenkel.de/repository/public'
         content { includeGroup 'de.maxhenkel.voicechat' }
     }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+// An automated playtest: one server, two clients, one of them in Vivecraft's headset-free mode. Not part of the jar.
+sourceSets {
+    playtest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+loom {
+    mods {
+        gillacraft { sourceSet sourceSets.main }
+        gillacraft_playtest { sourceSet sourceSets.playtest }
+    }
+    runs {
+        playtestServer {
+            inherit server
+            source sourceSets.playtest
+            runDir 'run/server'
+        }
+        ['A', 'B'].each { who ->
+            "playtest$who" {
+                inherit client
+                source sourceSets.playtest
+                runDir "run/$who"
+                programArgs '--username', "Tester$who", '--quickPlayMultiplayer', 'localhost:25565', '--width', '1280', '--height', '720'
+                vmArgs '-Xmx1800M'
+            }
+        }
+    }
 }
 
 dependencies {
@@ -20,6 +55,10 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
     // Optional at runtime: only the "voicechat" entrypoint class touches it.
     compileOnly "de.maxhenkel.voicechat:voicechat-api:${project.voicechat_api_version}"
+    if (project.hasProperty('playtestMods')) {
+        modLocalRuntime "maven.modrinth:vivecraft:${project.vivecraft_version}"
+        modLocalRuntime "maven.modrinth:simple-voice-chat:${project.voicechat_version}"
+    }
 }
 
 processResources {
