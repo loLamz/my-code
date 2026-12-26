@@ -25,28 +25,7 @@ sourceSets {
     }
 }
 
-loom {
-    mods {
-        gillacraft { sourceSet sourceSets.main }
-        gillacraft_playtest { sourceSet sourceSets.playtest }
-    }
-    runs {
-        playtestServer {
-            inherit server
-            source sourceSets.playtest
-            runDir 'run/server'
-        }
-        ['A', 'B'].each { who ->
-            "playtest$who" {
-                inherit client
-                source sourceSets.playtest
-                runDir "run/$who"
-                programArgs '--username', "Tester$who", '--quickPlayMultiplayer', 'localhost:25565', '--width', '1280', '--height', '720'
-                vmArgs '-Xmx1800M'
-            }
-        }
-    }
-}
+configurations { playtestMods; playtestVrMods }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -55,10 +34,9 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
     // Optional at runtime: only the "voicechat" entrypoint class touches it.
     compileOnly "de.maxhenkel.voicechat:voicechat-api:${project.voicechat_api_version}"
-    if (project.hasProperty('playtestMods')) {
-        modLocalRuntime "maven.modrinth:vivecraft:${project.vivecraft_version}"
-        modLocalRuntime "maven.modrinth:simple-voice-chat:${project.voicechat_version}"
-    }
+    playtestMods("net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}") { transitive = false }
+    playtestMods "maven.modrinth:simple-voice-chat:${project.voicechat_version}"
+    playtestVrMods "maven.modrinth:vivecraft:${project.vivecraft_version}"
 }
 
 processResources {
@@ -71,3 +49,29 @@ java {
     targetCompatibility = JavaVersion.VERSION_21
 }
 tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+
+// The playtest runs the finished jar in a real Fabric install, not the dev environment.
+def playtestJar = tasks.register('playtestJar', Jar) {
+    from sourceSets.playtest.output
+    archiveClassifier = 'playtest-dev'
+    destinationDirectory = layout.buildDirectory.dir('playtest')
+}
+def remapPlaytestJar = tasks.register('remapPlaytestJar', net.fabricmc.loom.task.RemapJarTask) {
+    inputFile = playtestJar.flatMap { it.archiveFile }
+    classpath.from sourceSets.playtest.compileClasspath
+    archiveClassifier = 'playtest'
+    destinationDirectory = layout.buildDirectory.dir('playtest')
+}
+tasks.register('playtestServer', net.fabricmc.loom.task.prod.ServerProductionRunTask) {
+    mods.from remapPlaytestJar, configurations.playtestMods
+    runDir = file('run/server')
+}
+['A', 'B'].each { who ->
+    tasks.register("playtest$who", net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+        mods.from remapPlaytestJar, configurations.playtestMods
+        if (who == 'B') mods.from configurations.playtestVrMods
+        runDir = file("run/$who")
+        jvmArgs.add '-Xmx1800M'
+        programArgs.addAll '--username', "Tester$who".toString(), '--quickPlayMultiplayer', 'localhost:25565', '--width', '1280', '--height', '720', '--accessToken', '0', '--version', '1.21.1'
+    }
+}

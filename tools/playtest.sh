@@ -8,18 +8,20 @@ printf 'online-mode=false\nlevel-seed=gilla\nspawn-protection=0\nview-distance=8
 for c in A B; do printf 'renderDistance:6\nmaxFps:30\nonboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\ntutorialStep:none\npauseOnLostFocus:false\nguiScale:2\nnarrator:0\nsoundCategory_master:0.0\ngraphicsMode:0\n' > run/$c/options.txt; done
 VIVE='{"stereoProviderPluginID":"NULLVR","vrEnabled":"true","seated":"false","renderScaleFactor":"0.5"}'
 echo "$VIVE" > run/B/config/vivecraft-client-config.json; echo "$VIVE" > run/B/optionsviveprofiles.txt
-G="gradle --no-daemon -PplaytestMods"
-$G compilePlaytestJava configureLaunch || exit 1
-export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe ALSOFT_DRIVERS=null
-run() { # name task
-  xvfb-run -a -s "-screen 0 1280x720x24" timeout 1500 $G "$2" > "$1.log" 2>&1 &
+gradle remapJar remapPlaytestJar downloadAssets || exit 1
+export CI=true LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe ALSOFT_DRIVERS=null
+run() { # log task
+  timeout 900 gradle --no-daemon --project-cache-dir ".gradle-$1" "$2" > "$1.log" 2>&1 &
+  echo $! > "$1.pid"
 }
-run server runPlaytestServer
-for i in $(seq 120); do grep -q 'Done (' server.log && break; sleep 2; done
-run a runPlaytestA; sleep 25; run b runPlaytestB
-for i in $(seq 400); do grep -q 'CI DONE' server.log && break; sleep 3; done
-sleep 12
+alive() { kill -0 "$(cat "$1.pid")" 2>/dev/null; }
+run server playtestServer
+for i in $(seq 90); do grep -q 'Done (' server.log && break; alive server || break; sleep 2; done
+run a playtestA; sleep 30; run b playtestB
+for i in $(seq 260); do grep -q 'CI DONE' server.log && break; alive server && alive a && alive b || break; sleep 3; done
+sleep 10
 echo "=== results"; grep -hE "CI (PASS|FAIL|DONE)" server.log
 echo "=== vr trace"; grep -h "CI VR" b.log | tail -60
-for f in server a b; do echo "=== $f problems"; grep -nE "ERROR|Exception|Caused by|Mixin apply|\bat dev\.misha|FATAL|What went wrong" "$f.log" | grep -v "Failed to retrieve profile\|yggdrasil\|Realms\|authlib" | head -45; echo "=== $f tail"; tail -12 "$f.log"; done
-grep -q "CI DONE failures=0" server.log
+for f in server a b; do echo "=== $f problems"; grep -nE "ERROR|Exception|Caused by|Mixin apply|\bat dev\.misha|FATAL|What went wrong" "$f.log" | grep -v "Failed to retrieve profile\|yggdrasil\|Realms\|authlib" | head -30; echo "=== $f tail"; tail -6 "$f.log"; done
+grep -q "CI DONE failures=0" server.log && R=0 || R=1
+pkill -f KnotClient; pkill -f ServerLauncher; exit $R
