@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "gillacraft",
+  "version": "${version}",
+  "name": "GillaCraft",
+  "description": "Gorilla movement horror for Minecraft, where the monster is one of your friends.",
+  "environment": "*",
+  "entrypoints": { "main": ["dev.misha.gillacraft.GillaCraft"] },
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "java": ">=21", "fabric-api": "*" }
+}
