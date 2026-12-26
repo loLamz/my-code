@@ -58,6 +58,14 @@ public final class PlaytestClient implements ClientModInitializer {
     private void save(String name) {
         Minecraft mc = Minecraft.getInstance();
         RenderTarget target = mc.getMainRenderTarget();
+        if (isVr() && !name.startsWith("00")) try { // what the left eye sees
+            Class<?> c = Class.forName("org.vivecraft.client_vr.ClientDataHolderVR");
+            Object renderer = c.getField("vrRenderer").get(c.getMethod("getInstance").invoke(null));
+            RenderTarget eye = (RenderTarget) renderer.getClass().getField("framebufferEye0").get(renderer);
+            if (eye != null) target = eye;
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
         Screenshot.grab(mc.gameDirectory, (isVr() ? "vr_" : "flat_") + name + ".png", target, t -> {});
     }
 
