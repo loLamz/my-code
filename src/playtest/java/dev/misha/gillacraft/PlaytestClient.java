@@ -122,6 +122,10 @@ public final class PlaytestClient implements ClientModInitializer {
             }
             float floor = 1.62F - 0.78F; // where the ground is, seen from the headset
             Vector3f right = new Vector3f(0.3F, 1.05F, -0.35F), left = new Vector3f(-0.3F, 1.05F, -0.35F);
+            if (order.equals("vrclimb")) {
+                right.set(0.2F, 2.05F, -0.1F);
+                left.set(-0.2F, 2.05F, -0.1F);
+            }
             if (order.equals("vrwalk") && orderAge > 25) {
                 // Both hands: reach forward in the air, push down, sweep back.
                 float t = orderAge % 16 / 16F;
@@ -140,7 +144,8 @@ public final class PlaytestClient implements ClientModInitializer {
             }
             devices[index("RIGHT_CONTROLLER")].set(right);
             devices[index("LEFT_CONTROLLER")].set(left);
-            if (orderAge % 20 == 0 && order.startsWith("vr")) System.out.printf("CI VR %s %d pos=%.2f %.2f %.2f lift=%.2f%n", order, orderAge, me.getX(), me.getY(), me.getZ(), ApeState.of(me).lift);
+            if (orderAge % 10 == 0 && (order.equals("vrclimb") || me.level().dimension() == GillaCraft.BACKROOMS))
+                System.out.printf("CI VR %s %d pos=%.2f %.2f %.2f feet=%.2f lift=%.2f pose=%s fps=%d%n", me.level().dimension().location().getPath(), orderAge, me.getX(), me.getY(), me.getZ(), me.getBoundingBox().minY, ApeState.of(me).lift, me.getPose(), mc.getFps());
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException(e);
         }

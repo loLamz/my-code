@@ -157,18 +157,27 @@ public final class ApeMotion {
             s.lift = lift;
             p.refreshDimensions();
             p.setBoundingBox(((EntityAccess) p).gilla$box());
-            // The box may have started inside the floor: raise the room until it is out.
-            for (int i = 0; i < 30 && !p.level().noCollision(p, p.getBoundingBox()); i++) p.setPos(p.position().add(0, 0.1, 0));
         } else if (Math.abs(lift - s.lift) > 1e-4) {
             double want = lift - s.lift, got = collide(p, new Vec3(0, want, 0)).y;
             s.lift = lift;
             p.setPos(p.getX(), p.getY() + got - want, p.getZ());
         }
+        climbOut(p);
         Vec3 want = new Vec3(pose.head().x - p.getX(), 0, pose.head().z - p.getZ());
         Vec3 got = collide(p, want), rest = got.subtract(want);
         if (rest.horizontalDistanceSqr() > 1e-8) p.setPos(p.getX() + rest.x, p.getY(), p.getZ() + rest.z);
         p.setPosRaw(p.getX() + got.x - rest.x, p.getY(), p.getZ() + got.z - rest.z);
         p.setBoundingBox(((EntityAccess) p).gilla$box());
+    }
+
+    /** Vanilla collision ignores blocks you are already inside, so a buried body would stay buried. Lift it to the nearest free spot. */
+    private static void climbOut(LocalPlayer p) {
+        AABB box = p.getBoundingBox().deflate(0.01);
+        if (p.level().noCollision(p, box)) return;
+        for (double up = 0.05; up <= 2; up += 0.05) if (p.level().noCollision(p, box.move(0, up, 0))) {
+            p.setPos(p.getX(), p.getY() + up, p.getZ());
+            return;
+        }
     }
 
     private static Vec3 collide(LocalPlayer p, Vec3 d) {

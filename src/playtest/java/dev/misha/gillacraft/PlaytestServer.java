@@ -120,6 +120,7 @@ public final class PlaytestServer implements DedicatedServerModInitializer {
         });
         step("vr hands pull the body up onto a block and hold it there", 200, () -> { world.setBlockAndUpdate(arena.offset(-3, 0, -9), Blocks.STONE_BRICKS.defaultBlockState()); put(vr(), -3, -8.12, 0); tell("vrclimb"); }, () -> age > 100 && vr().getBoundingBox().minY > arena.getY() + 0.5);
         shot("04_vr_hanging");
+        step("(server view)", 5, () -> System.out.println("CI SRV hanging feet=" + (vr().getBoundingBox().minY - arena.getY())), () -> true);
         step("vr reset", 40, () -> { tell("vrstill"); put(vr(), 0, 1.2, 180); put(flat(), 0, -2, 0); flat().setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY); }, () -> age > 30);
 
         step("keyboard player becomes the monster", 10, () -> Round.start(server, flat()), () -> ApeState.of(flat()).monster && flat().getMaxHealth() == 100);
@@ -159,6 +160,7 @@ public final class PlaytestServer implements DedicatedServerModInitializer {
         shot("10_torn");
         step("night kill wakes up in the Backrooms", 300, () -> {}, () -> vr() != null && vr().isAlive() && vr().level().dimension() == GillaCraft.BACKROOMS);
         step("backrooms floor is solid", 220, () -> {}, () -> age > 160 && vr().getBoundingBox().minY > 32.5);
+        step("(server view)", 5, () -> System.out.println("CI SRV rooms " + vr().position() + " box=" + vr().getBoundingBox() + " lift=" + ApeState.of(vr()).lift), () -> true);
         shot("11_backrooms");
         step("lift opens and takes them home", 20 * 40, () -> {
             Backrooms.pressed(vr(), vr().level(), new BlockPos(64, 34, 64));

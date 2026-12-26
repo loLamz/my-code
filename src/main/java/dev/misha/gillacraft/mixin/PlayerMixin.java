@@ -26,6 +26,12 @@ abstract class PlayerMixin {
         if (!s.vr) cir.setReturnValue(s.monster ? gilla$MONSTER : gilla$APE);
     }
 
+    /** In VR the entity position is under the floor, so vanilla would think there's no headroom and force a crawl. */
+    @Inject(method = "canPlayerFitWithinBlocksAndEntitiesWhen", at = @At("HEAD"), cancellable = true)
+    private void gilla$noForcedCrawl(Pose pose, CallbackInfoReturnable<Boolean> cir) {
+        if (ApeState.peek((Player) (Object) this).vr) cir.setReturnValue(true);
+    }
+
     /** No punching trees: the axes are in the maze. */
     @Inject(method = "getDestroySpeed", at = @At("HEAD"), cancellable = true)
     private void gilla$noPunchingTrees(BlockState state, CallbackInfoReturnable<Float> cir) {
