@@ -158,7 +158,7 @@ public final class PlaytestServer implements DedicatedServerModInitializer {
         step("daylight for the photo", 40, () -> world.setDayTime(3000), () -> age > 15);
         shot("10_torn");
         step("night kill wakes up in the Backrooms", 300, () -> {}, () -> vr() != null && vr().isAlive() && vr().level().dimension() == GillaCraft.BACKROOMS);
-        step("backrooms floor is solid", 100, () -> {}, () -> age > 60 && vr().getBoundingBox().minY > 32.5);
+        step("backrooms floor is solid", 220, () -> {}, () -> age > 160 && vr().getBoundingBox().minY > 32.5);
         shot("11_backrooms");
         step("lift opens and takes them home", 20 * 40, () -> {
             Backrooms.pressed(vr(), vr().level(), new BlockPos(64, 34, 64));
@@ -192,6 +192,10 @@ public final class PlaytestServer implements DedicatedServerModInitializer {
             flat().teleportTo(world, best.getX() + 0.5, best.getY() - 2, best.getZ() + 0.5, 60, 5);
         }, () -> age > 80);
         shot("16_cave");
+        step("lift room", 160, () -> flat().teleportTo(server.getLevel(GillaCraft.BACKROOMS), 66.5, 33.4, 59.5, 0, 5), () -> age > 140);
+        shot("17_lift");
+        step("backrooms hall", 60, () -> flat().teleportTo(server.getLevel(GillaCraft.BACKROOMS), 31.5, 33.6, 31.5, 135, 5), () -> age > 40);
+        shot("18_hall");
         wait(40);
     }
 }

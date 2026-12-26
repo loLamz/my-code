@@ -185,7 +185,7 @@ public final class GillaClient implements ClientModInitializer {
             float t = (clock - p.born + partial) / PING_LIFE, r = 0.4F + t * 3.4F * (0.4F + p.loud), fade = (1 - t) * (0.35F + 0.65F * p.loud);
             int color = (int) (255 * fade) << 24 | 0xFF3C28;
             for (int i = 0; i < 4; i++) {
-                float s = i == 0 || i == 3 ? -r : r, v = i < 2 ? -r : r;
+                float s = i == 0 || i == 3 ? r : -r, v = i < 2 ? -r : r;
                 out.addVertex(m, (float) c.x + l.x() * s + u.x() * v, (float) c.y + l.y() * s + u.y() * v, (float) c.z + l.z() * s + u.z() * v).setColor(color)
                     .setUv(s < 0 ? 0 : 1, v < 0 ? 0 : 1).setLight(LightTexture.FULL_BRIGHT);
             }
