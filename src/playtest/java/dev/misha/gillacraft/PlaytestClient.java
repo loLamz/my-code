@@ -129,12 +129,10 @@ public final class PlaytestClient implements ClientModInitializer {
                 right.set(0.25F, y, z);
                 left.set(-0.25F, y, z);
             } else if (order.equals("vrclimb") && orderAge > 25) {
-                // Touch the wall high up, then pull both hands down and stay there.
-                float t = Math.min(1, (orderAge - 25) / 25F);
-                // Keep a light grip: follow the wall in, as a person does, instead of shoving off it.
-                float grip = orderAge > 32 ? (float) (Math.ceil(me.getZ()) - me.getZ() - 0.03) / 1.12F : 0.1F;
-                right.set(0.2F, 1.9F - Math.max(0, t - 0.3F) * 1.6F, grip);
-                left.set(-0.2F, 1.9F - Math.max(0, t - 0.3F) * 1.6F, grip);
+                // Reach over the block in front, then push down on its top.
+                float t = Math.min(1, (orderAge - 25) / 30F), y = 2.05F - t * 0.8F;
+                right.set(0.2F, y, -0.55F);
+                left.set(-0.2F, y, -0.55F);
             } else if (order.equals("struggle")) {
                 float w = orderAge % 4 < 2 ? 0.2F : 0.7F;
                 right.x = w;

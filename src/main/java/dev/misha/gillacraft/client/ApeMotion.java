@@ -69,6 +69,13 @@ public final class ApeMotion {
             return false;
         }
         if (owner != p) { reset(); owner = p; }
+        // After a respawn or dimension change Vivecraft's room lags behind the player. Trusting it for even one tick
+        // would shove the body through the floor, so hold still until the headset is back over the body.
+        if (pose.head().distanceToSqr(p.getX(), p.getY() + 1.5, p.getZ()) > 9) {
+            MAIN.at = null;
+            p.setDeltaMovement(Vec3.ZERO);
+            return true;
+        }
         followHead(p, s, pose);
         if (p.getAbilities().flying || p.isPassenger() || p.isFallFlying()) {
             running = true;
@@ -158,7 +165,6 @@ public final class ApeMotion {
             p.setPos(p.getX(), p.getY() + got - want, p.getZ());
         }
         Vec3 want = new Vec3(pose.head().x - p.getX(), 0, pose.head().z - p.getZ());
-        if (want.lengthSqr() > 9) return; // room not settled after a teleport
         Vec3 got = collide(p, want), rest = got.subtract(want);
         if (rest.horizontalDistanceSqr() > 1e-8) p.setPos(p.getX() + rest.x, p.getY(), p.getZ() + rest.z);
         p.setPosRaw(p.getX() + got.x - rest.x, p.getY(), p.getZ() + got.z - rest.z);

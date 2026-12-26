@@ -118,8 +118,8 @@ public final class PlaytestServer implements DedicatedServerModInitializer {
             if (age == 30) mark = vr().position();
             return mark != null && vr().position().subtract(mark).horizontalDistance() > 3;
         });
-        step("vr hand sticks to a wall and holds the body up", 200, () -> { put(vr(), -3, 8.1, 0); tell("vrclimb"); }, () -> age > 100 && vr().getBoundingBox().minY > arena.getY() + 0.8);
-        shot("04_vr_on_wall");
+        step("vr hands pull the body up onto a block and hold it there", 200, () -> { world.setBlockAndUpdate(arena.offset(-3, 0, -9), Blocks.STONE_BRICKS.defaultBlockState()); put(vr(), -3, -8.12, 0); tell("vrclimb"); }, () -> age > 100 && vr().getBoundingBox().minY > arena.getY() + 0.5);
+        shot("04_vr_hanging");
         step("vr reset", 40, () -> { tell("vrstill"); put(vr(), 0, 1.2, 180); put(flat(), 0, -2, 0); flat().setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY); }, () -> age > 30);
 
         step("keyboard player becomes the monster", 10, () -> Round.start(server, flat()), () -> ApeState.of(flat()).monster && flat().getMaxHealth() == 100);
