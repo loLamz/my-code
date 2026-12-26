@@ -66,16 +66,16 @@ public final class PlaytestClient implements ClientModInitializer {
         // Nothing ever focuses a window on the build machine, so the game would sit on the pause menu.
         mc.options.pauseOnLostFocus = false;
         if (mc.screen instanceof net.minecraft.client.gui.screens.PauseScreen) mc.setScreen(null);
-        if (mc.screen != lastScreen) System.out.println("CI SCREEN " + (lastScreen = mc.screen));
+        if (mc.screen != lastScreen) { lastScreen = mc.screen; screenAge = 0; }
         if (mc.screen != null) screenAge++; else screenAge = 0;
         if (mc.screen instanceof ColorScreen screen) {
             if (screenAge == 40) save("00_colour_screen");
-            if (screenAge == 60) { // click a preset swatch the way a player would
+            if (screenAge == 55) { // click a preset swatch the way a player would
                 int left = screen.width / 2 - 12, top = Math.max(30, screen.height / 2 - 90) + 104 + 6, i = isVr() ? 5 : 1;
                 screen.mouseClicked(left + i % 6 * 21 + 8, top + i / 6 * 17 + 7, 0);
             }
             if (screenAge == 80) save("00_colour_picked");
-            if (screenAge == 90) screen.onClose();
+            if (screenAge == 95) screen.onClose();
             return;
         }
         LocalPlayer me = mc.player;
