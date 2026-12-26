@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "dev.misha.gillacraft.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "AgeableHeadAccess",
+    "EntityAccess",
+    "EntityRenderDispatcherMixin",
+    "ItemInHandRendererMixin",
+    "PlayerTravelMixin",
+    "RendererAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

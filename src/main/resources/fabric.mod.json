@@ -3,8 +3,42 @@
   "id": "gillacraft",
   "version": "${version}",
   "name": "GillaCraft",
-  "description": "Gorilla movement horror for Minecraft, where the monster is one of your friends.",
+  "description": "Gorilla-arm horror for Minecraft where the monster is one of your friends. Works in VR with Vivecraft and on a keyboard.",
+  "authors": [
+    "Misha"
+  ],
+  "icon": "assets/gillacraft/icon.png",
   "environment": "*",
-  "entrypoints": { "main": ["dev.misha.gillacraft.GillaCraft"] },
-  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "java": ">=21", "fabric-api": "*" }
+  "entrypoints": {
+    "main": [
+      "dev.misha.gillacraft.GillaCraft"
+    ],
+    "client": [
+      "dev.misha.gillacraft.client.GillaClient"
+    ],
+    "voicechat": [
+      "dev.misha.gillacraft.VoiceHook"
+    ]
+  },
+  "mixins": [
+    "gillacraft.mixins.json",
+    {
+      "config": "gillacraft.client.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "gillacraft.vivecraft.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=1.21 <=1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "vivecraft": ">=1.3.0",
+    "voicechat": ">=2.5.0"
+  }
 }

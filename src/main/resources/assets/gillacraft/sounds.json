@@ -1,0 +1,105 @@
+{
+  "listener_idle": {
+    "subtitle": "gillacraft.subtitle.idle",
+    "sounds": [
+      {
+        "name": "gillacraft:listener_idle1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "gillacraft:listener_idle2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "gillacraft:listener_idle3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "listener_scream": {
+    "subtitle": "gillacraft.subtitle.scream",
+    "sounds": [
+      {
+        "name": "gillacraft:listener_scream",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "rip": {
+    "subtitle": "gillacraft.subtitle.rip",
+    "sounds": [
+      {
+        "name": "gillacraft:rip1"
+      },
+      {
+        "name": "gillacraft:rip2"
+      },
+      {
+        "name": "gillacraft:rip3"
+      }
+    ]
+  },
+  "squelch": {
+    "subtitle": "gillacraft.subtitle.squelch",
+    "sounds": [
+      {
+        "name": "gillacraft:squelch1"
+      },
+      {
+        "name": "gillacraft:squelch2"
+      },
+      {
+        "name": "gillacraft:squelch3"
+      }
+    ]
+  },
+  "drip": {
+    "subtitle": "gillacraft.subtitle.drip",
+    "sounds": [
+      {
+        "name": "gillacraft:drip1"
+      },
+      {
+        "name": "gillacraft:drip2"
+      }
+    ]
+  },
+  "heartbeat": {
+    "subtitle": "gillacraft.subtitle.heartbeat",
+    "sounds": [
+      {
+        "name": "gillacraft:heartbeat"
+      }
+    ]
+  },
+  "slap": {
+    "subtitle": "gillacraft.subtitle.slap",
+    "sounds": [
+      {
+        "name": "gillacraft:slap1"
+      },
+      {
+        "name": "gillacraft:slap2"
+      },
+      {
+        "name": "gillacraft:slap3"
+      }
+    ]
+  },
+  "elevator_hum": {
+    "subtitle": "gillacraft.subtitle.lift",
+    "sounds": [
+      {
+        "name": "gillacraft:elevator_hum"
+      }
+    ]
+  },
+  "elevator_ding": {
+    "subtitle": "gillacraft.subtitle.lift",
+    "sounds": [
+      {
+        "name": "gillacraft:elevator_ding"
+      }
+    ]
+  }
+}

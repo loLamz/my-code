@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "dev.misha.gillacraft.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EntityMixin",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "ServerMoveMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
